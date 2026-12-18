@@ -184,6 +184,68 @@
       </p>
     </section>
 
+    <!-- Dropdown Tutorial & Panduan Klaim -->
+    <section class="glass-panel mb-6 overflow-hidden rounded-3xl">
+      <button
+        id="tutorialToggleBtn"
+        type="button"
+        aria-expanded="false"
+        class="flex w-full items-center justify-between gap-4 px-5 py-4 text-left transition hover:bg-white/60"
+      >
+        <div class="flex items-center gap-3">
+          <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl bg-[#0067b8]/10 text-[#0067b8]">
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
+          </span>
+          <div>
+            <p class="text-sm font-bold text-slate-900">Belum tahu cara klaim? Klik untuk lihat Tutorial &amp; Panduan</p>
+            <p class="text-xs text-slate-500">Ikut langkah ringkas ini supaya tidak tersalah hantar resit atau bayaran.</p>
+          </div>
+        </div>
+        <svg id="tutorialChevron" class="h-5 w-5 shrink-0 text-[#0067b8] transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+        </svg>
+      </button>
+
+      <div id="tutorialContent" class="hidden border-t border-slate-200/70 bg-white/50 px-5 py-5">
+        <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+          <!-- Kategori 1: Pembeli Baharu (RM3) -->
+          <div class="rounded-2xl border border-[#0067b8]/20 bg-white/90 p-4 shadow-sm">
+            <div class="mb-2.5 flex items-center gap-2">
+              <span class="rounded-full bg-[#0067b8] px-2.5 py-0.5 text-[11px] font-bold text-white">1</span>
+              <h3 class="text-sm font-bold text-[#005aa3]">Pembeli Baharu (Bayar RM3)</h3>
+            </div>
+            <ol class="list-decimal space-y-1.5 pl-4 text-xs leading-relaxed text-slate-600">
+              <li>Cari nama &amp; tekan <strong>Lihat Gambar</strong> untuk semak keadaan nametag.</li>
+              <li>Tekan <strong>Mohon RM3</strong> untuk paparkan <strong>QR Pembayaran</strong>.</li>
+              <li>Buat bayaran <strong>RM3</strong> &amp; simpan <em>screenshot</em> resit.</li>
+              <li>Tutup borang tersebut, kemudian tekan <strong>Klaim Resit</strong> pada nametag yang sama.</li>
+              <li>Isi Nama, WhatsApp &amp; <strong>muat naik resit RM3</strong>, lalu tekan <strong>Hantar</strong>.</li>
+            </ol>
+          </div>
+
+          <!-- Kategori 2: Pemilik Asal (Sudah Beli) -->
+          <div class="rounded-2xl border border-emerald-200 bg-emerald-50/50 p-4 shadow-sm">
+            <div class="mb-2.5 flex items-center gap-2">
+              <span class="rounded-full bg-emerald-600 px-2.5 py-0.5 text-[11px] font-bold text-white">2</span>
+              <h3 class="text-sm font-bold text-emerald-800">Pemilik Asal (Sudah Beli Dulu)</h3>
+            </div>
+            <ol class="list-decimal space-y-1.5 pl-4 text-xs leading-relaxed text-slate-600">
+              <li>Cari nama nametag anda pada kotak carian.</li>
+              <li><strong>Skip pembayaran</strong> — anda <strong>tidak perlu</strong> bayar RM3 lagi.</li>
+              <li>Terus tekan butang <strong>Klaim Resit</strong> pada nametag anda.</li>
+              <li>Isi Nama, WhatsApp &amp; <strong>muat naik resit pembelian lama</strong>.</li>
+              <li>Tekan <strong>Hantar Permohonan</strong>. Admin akan semak &amp; hubungi di WhatsApp.</li>
+            </ol>
+          </div>
+        </div>
+        <p class="mt-3 text-center text-[11px] text-slate-500">
+          * Pastikan gambar resit jelas (JPG/PNG/WEBP). Semua permohonan akan disemak oleh admin sebelum serahan.
+        </p>
+      </div>
+    </section>
+
     <!-- Search & Filter Bar -->
     <section class="glass-panel mb-8 rounded-3xl p-4 sm:p-5">
       <div class="flex flex-col gap-3 md:flex-row md:items-center">
@@ -275,6 +337,11 @@
         <input type="hidden" id="fieldNametagId" />
         <input type="hidden" id="fieldNamaNametag" />
         <input type="hidden" id="fieldJenisPermohonan" />
+
+        <!-- Peringatan ringkas dalam borang -->
+        <div id="formTutorialTip" class="rounded-2xl border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-[11px] leading-relaxed text-amber-800">
+          <strong>Peringatan:</strong> Belum pasti langkahnya? Tutup borang ini &amp; buka menu <strong>Tutorial &amp; Panduan</strong> di bahagian atas.
+        </div>
 
         <div>
           <label class="mb-1.5 block text-xs font-semibold text-slate-700">Nama Penuh Anda</label>
@@ -669,6 +736,17 @@
     });
     document.getElementById('actionModal').addEventListener('click', (e) => {
       if (e.target.id === 'actionModal') closeModal('actionModal');
+    });
+
+    // Toggle Dropdown Tutorial
+    const tutorialToggleBtn = document.getElementById('tutorialToggleBtn');
+    const tutorialContent = document.getElementById('tutorialContent');
+    const tutorialChevron = document.getElementById('tutorialChevron');
+    tutorialToggleBtn.addEventListener('click', () => {
+      const isHidden = tutorialContent.classList.contains('hidden');
+      tutorialContent.classList.toggle('hidden');
+      tutorialChevron.classList.toggle('rotate-180');
+      tutorialToggleBtn.setAttribute('aria-expanded', String(isHidden));
     });
 
     loadNametags();
